@@ -1,0 +1,28 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AirScope · Dự báo PM2.5 Bắc Kinh</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><span class="logo" data-ico="air"></span>AirScope</div>
+<nav aria-label="Trang chính" id="tabs"><button class="on">Tổng quan</button><button>12 trạm</button><button>Mô hình</button></nav>
+<button id="status" title="Chi tiết nguồn dữ liệu"><i></i><span id="badge">Đang kết nối</span></button></div></header>
+<main class="wrap"><div class="heading"><div><h1 id="title">Chất lượng không khí</h1><div class="subtitle"><span data-ico="pin"></span>Bắc Kinh, Trung Quốc <b>·</b> <span id="clock">Giờ mô phỏng</span></div></div>
+<div class="controls"><label><span data-ico="map"></span><select id="station" aria-label="Chọn trạm"></select><span data-ico="down"></span></label><button id="pause" title="Tạm dừng hiển thị" aria-label="Tạm dừng hiển thị" data-ico="pause"></button><button id="export" title="Tải CSV" aria-label="Tải CSV" data-ico="download"></button></div></div>
+<div id="notice" hidden></div>
+<section id="overview">
+<div class="grid top">
+<article class="city"><div class="h"><span data-ico="air"></span>PM2.5 quan trắc</div><div class="number"><strong id="now">–</strong> µg/m³</div><div id="site">Bắc Kinh</div></article>
+<article class="future"><div class="h"><span class="tile blue" data-ico="trend"></span>Dự báo sau 1 giờ</div><div class="number"><strong id="next">–</strong> µg/m³</div><div class="desc" id="delta"></div></article>
+<article><div class="h"><span class="tile purple" data-ico="target"></span>Sai số trung bình</div><div class="number"><strong id="mae">–</strong> µg/m³</div><div class="desc" id="pairs"></div></article>
+</div>
+<div class="grid lower">
+<article class="graph"><div class="spread"><h2>Diễn biến PM2.5</h2><div class="switch" id="range"><button>12 giờ</button><button class="on">24 giờ</button><button>48 giờ</button></div></div>
+<div class="legend"><span>Quan trắc</span><span>Dự báo</span><small>µg/m³</small></div>
+<div class="plot"><canvas id="chart" aria-label="Biểu đồ nồng độ quan trắc và dự báo từng giờ"></canvas><div id="tip" hidden></div></div></article>
+<article class="weather"><h2>Điều kiện tại trạm</h2><div id="weather"></div></article>
+</div></section>
+<section id="stations" hidden><article><div class="spread"><h2>So sánh các trạm</h2><select id="order" aria-label="Sắp xếp trạm"><option>PM2.5 cao nhất</option><option>Tên trạm A–Z</option><option>Dự báo cao nhất</option></select></div><div class="scroll"><table><thead><tr><th>Trạm</th><th>Quan trắc</th><th>Dự báo +1h</th><th>Thay đổi</th><th>MAE 24h</th></tr></thead><tbody id="rows"></tbody></table></div><p>Đơn vị µg/m³. Chọn tên trạm để xem biểu đồ theo giờ.</p></article></section>
+<section id="models" hidden><article><div class="spread"><h2 id="modelname">Kết quả mô hình</h2><select id="split" aria-label="Tập đánh giá"><option>Kiểm thử</option><option>Kiểm định</option><option>Kiểm thử tại trạm</option></select></div>
+<p id="scope"></p><div class="scroll"><table><thead><tr><th>Mô hình</th><th>MAE</th><th>RMSE</th><th>R²</th><th>Số mẫu</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p id="meaning"></p></article><article class="info"><h2>Dữ liệu và phương pháp</h2><p>UCI Beijing Multi-Site Air Quality gồm 420.768 dòng tại 12 trạm, từ tháng 3/2013 đến tháng 2/2017. Dự án dùng 52 đặc trưng từ số đo hiện tại và 24 giờ trước để dự báo mức thay đổi PM2.5 trong một giờ.</p><p>Voting kết hợp Random Forest, Extra Trees và HistGradientBoosting theo tỉ trọng 40%, 35% và 25%. Stacking dùng hồi quy Ridge để học trọng số từ dự báo trên giai đoạn sau. Các tập dữ liệu được chia theo thời gian của nhãn.</p></article></section>
+<footer><div><b id="foot">Dữ liệu mô phỏng</b> <span id="ready"></span></div><button id="details">Nguồn và kết nối <span data-ico="info"></span></button></footer>
+</main>
+<dialog id="dialog"><div class="spread"><h2>Nguồn và kết nối</h2><button id="close" aria-label="Đóng" data-ico="close"></button></div><p id="source"></p><p id="session"></p><p>Thời gian hiển thị theo giờ Bắc Kinh (UTC+8). Dịch vụ mô phỏng phát lại dữ liệu lịch sử, không phản ánh không khí hôm nay.</p><p><a href="https://doi.org/10.24432/C5RK5G" target="_blank" rel="noopener">UCI Beijing Multi-Site Air Quality</a> (CC BY 4.0), trích mẫu và tính dự báo. <a href="https://commons.wikimedia.org/wiki/File:Guomao_Skyline.jpg" target="_blank" rel="noopener">Guomao Skyline</a> của 郭友柏, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Ảnh hiển thị theo khung với lớp phủ màu.</p><a id="api" href="/docs">Tài liệu Forecast API</a></dialog>
+<script src="/static/data.js"></script><script src="/static/app.js"></script></body></html>
