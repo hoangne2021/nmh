@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wisconsin SVM | Phân loại mẫu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172c37;background:#f4f7f8;font:16px/1.5 Arial,sans-serif;--a:#006d66;--p:#bd4260;--muted:#526774;--line:#dce4e7}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer}a{color:var(--a)}button{border:0;background:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:8px}button:hover{background:#e5f1ef}button:disabled{opacity:.55}button:focus-visible,a:focus-visible,input:focus,select:focus{outline:3px solid #54bdb3;outline-offset:2px}header{background:white;border-bottom:1px solid var(--line)}.wrap{width:min(1150px,93%);margin:auto}.row,.nav,.brand,.tabs,.nav nav{display:flex;align-items:center;gap:12px}.row,.nav{justify-content:space-between}.nav{min-height:75px}.brand{font-size:21px;font-weight:700;letter-spacing:-.6px}.brand svg{width:36px;height:36px}.nav nav{gap:8px}.nav button{padding:9px 18px}.on{background:#e3f2ef;color:var(--a)}.status{font-size:14px;color:var(--a)}.status:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#009781;margin-right:8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.1vw,42px);letter-spacing:-1.4px;line-height:1.2;margin-bottom:9px}h2{font-size:21px;letter-spacing:-.4px}h3{font-size:17px}p,.muted,small{color:var(--muted)}small{font-size:14px}.intro{padding:32px 0 23px}.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:22px;align-items:start}article{border:1px solid var(--line);background:white;border-radius:17px;padding:24px;min-width:0;box-shadow:0 3px 8px #17344004}article+article{margin-top:18px}select, input,textarea{border-radius:8px;background:white;border:1px solid #c6d2d8;width:100%;padding:10px 12px;font-variant-numeric:tabular-nums}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' stroke='%2333505f' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:40px}.choose{display:flex;gap:8px;margin:16px 0}.outline{border:1px solid #c6d2d8;white-space:nowrap}.tabs{background:#f0f4f6;padding:4px;gap:3px;border-radius:10px}.tabs button{flex:1;font-size:14px;color:var(--muted);padding:7px 3px}.tabs .on{background:white;box-shadow:0 1px 4px #1836411c;color:var(--a)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px 18px;margin:15px 0 20px}label{font-size:14px;font-weight:600;display:block}input{font-size:16px;margin-top:4px;font-weight:400;padding:7px 11px}input:invalid{border-color:var(--p)}.primary{background:var(--a);color:white;padding:12px 20px;font-size:16px}.primary:hover{background:#00534d}.run{width:100%}.result{background:#122f39;color:white;border:0}.result small,.result p{color:#cbdee2}.label{font-size:36px;line-height:1.25;margin:10px 0 18px;font-weight:700}.track{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#62d3bf;margin:10px 0 17px}.track div{background:#fc91a7}.score{font-size:15px}.score b{margin-left:6px}.dot{display:inline-block;width:9px;height:9px;background:var(--p);border-radius:50%;margin-right:6px}.teal{background:#00877c}.result .dot{background:#fc91a7}.result .teal{background:#62d3bf}.compare{border-top:1px solid #36505a;padding-top:13px;font-size:15px}.compare b{color:#8be2cf}.compare .bad,.bad{color:#ffb5be}.note{font-size:14px;margin-top:12px}.plot{width:100%;display:block;height:208px;margin-top:7px}.legend{font-size:14px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}.ring{width:11px;height:11px;display:inline-block;border-radius:50%;border:2px solid #102735;margin-right:5px}footer{padding:22px 0 32px;color:#526774;font-size:14px}.warning{margin-top:18px;padding:14px 18px;border-left:3px solid #d28b35;background:#fffaef;color:#674a25;font-size:15px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.metrics div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px}.metrics b{display:block;font-size:29px;color:var(--a)}table{border-collapse:collapse;width:100%;margin:18px 0}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}td.good{background:#e3f4ef;color:#006455}td.err{background:#fff0f2;color:#993b53}td.good,td.err{text-align:center;font-size:23px;font-weight:700}th:not(:first-child){text-align:center}aside{min-width:0}.api a{display:inline-block;margin:6px 12px 10px 0}.api textarea,pre{font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}.api textarea{height:300px;margin:14px 0}pre{padding:15px;background:#f3f6f7;border-radius:8px}.api .row{flex-wrap:wrap}.error{color:#982343;margin-bottom:10px}#feedback:empty{display:none}#notice{padding:20px} [hidden]{display:none!important}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.nav{flex-wrap:wrap;padding:12px 0}.nav nav{order:3;width:100%;justify-content:center}.metrics{grid-template-columns:1fr 1fr}.intro{padding:22px 0 16px}article{padding:17px}.nav button{padding:8px 12px}.fields{gap:10px}.result{scroll-margin-top:12px}.status{font-size:13px}.brand{font-size:18px}.score{font-size:14px}.row{gap:6px}.score b{margin-left:1px}.choose button{padding:8px}.tabs button{font-size:13px}.plot{height:180px}.legend{gap:9px}table{font-size:14px}.metrics b{font-size:24px}}
+</style></head><body>
+<header><div class="wrap nav"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#006d66"/><path d="M8 30L31 9" stroke="white" stroke-width="2"/><g fill="#b8f2e3"><circle cx="11" cy="12" r="3.6"/><circle cx="20" cy="9" r="2.1"/><circle cx="10" cy="21" r="2"/></g><g fill="white"><circle cx="29" cy="27" r="4"/><circle cx="20" cy="31" r="2"/></g></svg>Wisconsin SVM</div><nav><button class="on">Dự đoán</button><button>Đánh giá</button><button>Thử API</button></nav><span id="status">Đang tải mô hình</span></div></header>
+<main class="wrap"><div id="notice">Đang nạp dữ liệu mẫu…</div>
+<section hidden><div class="intro"><h1>Phân loại mẫu khối u vú</h1><p>Chọn một mẫu Wisconsin hoặc chỉnh các đặc trưng để thử mô hình SVM với kernel RBF.</p></div>
+<div class="grid"><article><div class="row"><h2>Dữ liệu đầu vào</h2><small>30 đặc trưng</small></div>
+<div class="choose"><select id="sample" aria-label="Mẫu kiểm tra"></select><button class="outline" id="reset">Đặt lại</button></div>
+<div class="tabs"><button class="on">Trung bình</button><button>Sai số chuẩn</button><button>Worst</button></div>
+<div class="fields"></div><p id="feedback" class="error" role="alert"></p>
+<button class="primary run" id="run">Chạy dự đoán</button></article>
+<aside><article id="result" class="result" aria-live="polite"></article>
+<article><div class="row"><h2>Vị trí của mẫu</h2><small>114 mẫu kiểm tra</small></div>
+<p class="note">Bán kính và kết cấu trung bình theo nhãn gốc</p>
+<canvas class="plot" aria-label="Đồ thị phân tán hai đặc trưng của tập kiểm tra"></canvas>
+<div class="legend"><span><i class="dot"></i>Ác tính</span><span><i class="dot teal"></i>Lành tính</span><span><i class="ring"></i>Đang chọn</span></div></article></aside></div>
+</section>
+<section hidden><div class="intro"><h1>Hiệu quả trên tập kiểm tra</h1><p>455 mẫu huấn luyện và 114 mẫu kiểm tra độc lập. Lớp dương là ác tính (0).</p></div>
+<div class="metrics" id="metrics"></div>
+<div class="grid"><article><h2>Ma trận nhầm lẫn</h2><table><thead><tr><th>Nhãn gốc</th><th>Dự đoán ác</th><th>Dự đoán lành</th></tr></thead><tbody id="cm"></tbody></table><p>Chọn một mẫu dự đoán sai để xem lại 30 đặc trưng và nhãn gốc.</p><div id="errors" style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap"></div></article>
+<article style="margin:0"><h2>Thông số huấn luyện</h2><table id="stats"></table><p>GridSearchCV so sánh 16 cấu hình bằng recall trung bình của hai lớp trên 5 phần dữ liệu huấn luyện.</p></article></div></section>
+<section class="api" hidden><div class="intro"><h1>Thử API dự đoán</h1><p id="transport">Thử yêu cầu hợp lệ hoặc bỏ một trường để kiểm tra phản hồi HTTP 422.</p></div>
+<div class="grid"><article><h2>POST /predict</h2><div class="row"><button id="fill">Nạp mẫu đang chọn</button><button id="omit">Bỏ mean radius</button></div><textarea aria-label="Nội dung JSON" spellcheck="false"></textarea><button class="primary run" id="send">Gửi yêu cầu</button></article><article style="margin:0"><h2 id="http">Phản hồi</h2><pre id="json">Chưa gửi yêu cầu.</pre><div id="links"><a href="/health" target="_blank">/health</a><a href="/metadata" target="_blank">/metadata</a><a href="/docs" target="_blank">/docs</a><a href="/openapi.json" target="_blank">OpenAPI</a></div></article></div></section>
+<div class="warning">Chỉ dùng cho học tập. Không nhập dữ liệu bệnh nhân. Kết quả chưa được kiểm định lâm sàng và không dùng để chẩn đoán hay điều trị.</div>
+<footer class="row"><span>Học máy nâng cao · Dự án 2</span><span>Breast Cancer Wisconsin (Diagnostic)</span></footer></main>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+let meta,cases,c,values,g=0,seq=0,edited=false;
+const vn=['Ác tính','Lành tính'],names=['Bán kính','Kết cấu','Chu vi','Diện tích','Độ nhẵn','Độ đặc','Độ lõm','Tỷ lệ điểm lõm','Độ đối xứng','Chiều fractal'];
+const fmt=x=>x.toLocaleString('vi-VN',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=x=>x<.00005?'&lt;0,01%':x>.99995?'&gt;99,99%':fmt(x);
+const get=async path=>{const r=await fetch(path);if(!r.ok)throw Error();return r.json()};
+async function send(raw){const r=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:raw});return [r.status,await r.json()]}
+function tab(i){all('section').forEach((e,j)=>e.hidden=i!==j);all('nav button').forEach((b,j)=>b.classList.toggle('on',i===j));if(i===0)plot();if(i===2)fill();window.scrollTo(0,0)}
+function fill(){ $('textarea').value=JSON.stringify({features:values},null,2);$('#http').textContent='Phản hồi';$('#json').textContent='Chưa gửi yêu cầu.'}
+function display(group){
+ g=group;all('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===g));$('.fields').replaceChildren();
+ meta.feature_names.slice(g*10,g*10+10).forEach((key,i)=>{
+  const l=document.createElement('label'),el=document.createElement('input'),[min,max]=meta.bounds[key];
+  l.textContent=names[i];l.title=key+' ['+min+', '+max+']';Object.assign(el,{type:'number',required:true,step:'any',min,max,value:values[key]??''});
+  el.oninput=()=>{seq++;edited=true;values[key]=el.value===''?null:Number(el.value);$('#feedback').textContent=el.validity.valid?'':names[i]+' phải nằm trong khoảng '+min+' đến '+max+'.';$('#result').innerHTML='<small>DỮ LIỆU ĐÃ THAY ĐỔI</small><h2>Chạy lại để xem dự đoán mới</h2>';plot()};
+  l.append(el);$('.fields').append(l)
+ })
+}
+function plot(){
+ if(!c||$('section').hidden)return;
+ const canvas=$('canvas'),w=canvas.clientWidth,h=canvas.clientHeight,ctx=canvas.getContext('2d');
+ canvas.width=w*2;canvas.height=h*2;ctx.scale(2,2);
+ const X=v=>46+(w-62)*(v-5)/25,Y=v=>h-40-(h-55)*(v-5)/35;
+ ctx.font='13px Arial';ctx.fillStyle='#536875';ctx.strokeStyle='#e2eaeb';ctx.textAlign='center';
+ for(let i=10;i<=40;i+=10){ctx.fillText(i,26,Y(i)+4);ctx.beginPath();ctx.moveTo(35,Y(i));ctx.lineTo(w-14,Y(i));ctx.stroke()}
+ for(let i=5;i<=30;i+=5)ctx.fillText(i,X(i),h-23);
+ ctx.fillText('Bán kính',w/2,h-4);ctx.save();ctx.translate(11,h/2);ctx.rotate(-Math.PI/2);ctx.fillText('Kết cấu',0,0);ctx.restore();
+ function point(data,r,color,ring=false){ctx.beginPath();ctx.arc(X(data['mean radius']),Y(data['mean texture']),r,0,7);ctx.fillStyle=ctx.strokeStyle=color;ctx.lineWidth=2;ring?ctx.stroke():ctx.fill()}
+ cases.forEach(v=>point(v.features,3.6,v.actual?'#00877cb0':'#bd4260b8'));
+ if(values['mean radius']&&values['mean texture'])point(values,7.5,'#102735',true)
+}
+async function predict(scroll=false){
+ const n=++seq;let wrong=meta.feature_names.findIndex(k=>values[k]===null||values[k]<meta.bounds[k][0]||values[k]>meta.bounds[k][1]);
+ if(wrong>=0){display(Math.floor(wrong/10));all('input')[wrong%10].reportValidity();$('#feedback').textContent='Kiểm tra lại trường '+meta.feature_names[wrong]+'.';return}
+ $('#feedback').textContent='';$('#result').innerHTML='Đang tính dự đoán…';
+ try{
+ const [status,p]=await send(JSON.stringify({features:values}));if(n!==seq)return;if(status!==200)throw Error();
+ const ok=p.predicted_class===c.actual;
+ $('#result').innerHTML='<div class="row"><small>DỰ ĐOÁN CỦA SVM</small><small>'+(edited?'Mẫu đã chỉnh':'Mẫu #'+c.id)+'</small></div><div class="label">'+vn[p.predicted_class]+'</div><div class="row score"><span><i class="dot"></i>Ác tính <b>'+pct(p.probability_malignant)+'</b></span><span><i class="dot teal"></i>Lành tính <b>'+pct(p.probability_benign)+'</b></span></div><div class="track"><div style="width:'+100*p.probability_malignant+'%"></div></div><div class="compare">'+(edited?'Không đối chiếu nhãn gốc sau khi chỉnh dữ liệu.':'Nhãn gốc: '+vn[c.actual]+' &nbsp; <b class="'+(ok?'':'bad')+'">'+(ok?'Khớp dự đoán':'Sai dự đoán')+'</b>')+'</div><p class="note">Xác suất chỉ là ước lượng. SVM chọn nhãn theo hàm quyết định'+((p.probability_malignant>.5)!==(p.predicted_class===0)?', nên nhãn có thể khác lớp có xác suất cao hơn.':'.')+'</p>';
+ if(scroll&&innerWidth<=820)$('#result').scrollIntoView({behavior:'smooth'})
+ }catch{if(n===seq)$('#result').textContent='Không nhận được kết quả. Kiểm tra kết nối rồi chạy lại.'}
+}
+function choose(id){c=cases.find(t=>t.id===+id);values={...c.features};edited=false;$('#sample').value=c.id;display(0);plot();predict()}
+async function init(){
+ [meta,cases]=await Promise.all([get('/metadata'),get('/cases')]);$('#notice').hidden=true;
+ $('#status').className='status';$('#status').textContent='SVM v'+meta.model_version;
+ const fav=[501,495,73,541,291],m=meta.metrics;
+ [...fav,...cases.map(x=>x.id).filter(id=>!fav.includes(id)).sort((a,b)=>a-b)].forEach(id=>$('#sample').add(new Option('Mẫu #'+id+(fav.includes(id)?'  ·  Ví dụ '+(fav.indexOf(id)+1):''),id)));
+ $('#sample').onchange=e=>choose(e.target.value);$('#reset').onclick=()=>choose(c.id);$('#run').onclick=()=>predict(true);
+ all('.tabs button').forEach((b,i)=>b.onclick=()=>display(i));all('nav button').forEach((b,i)=>b.onclick=()=>tab(i));
+ $('#metrics').innerHTML=[['Độ chính xác',m.accuracy],['Độ nhạy',m.sensitivity],['Độ đặc hiệu',m.specificity],['F1 ác tính',m.f1]].map(([t,x])=>'<div>'+t+'<b>'+fmt(x)+'</b></div>').join('');
+ $('#cm').innerHTML=m.confusion_matrix.map((row,i)=>'<tr><th>'+vn[i]+'</th>'+row.map((v,j)=>'<td class="'+(i===j?'good':'err')+'">'+v+'</td>').join('')+'</tr>').join('');
+ for(let id of [73,541,291]){let b=document.createElement('button');b.className='outline';b.textContent='Mẫu #'+id;b.onclick=()=>{tab(0);choose(id)};$('#errors').append(b)}
+ $('#stats').innerHTML=[['Kernel RBF','C = '+meta.best_params.svc__C+', γ = '+String(meta.best_params.svc__gamma).replace('.',',')],['Recall macro (CV)',fmt(m.cv_macro)],['Precision ác tính',fmt(m.precision)],['ROC-AUC',m.roc_auc.toFixed(4).replace('.',',')]].map(a=>'<tr><td>'+a[0]+'</td><td><b>'+a[1]+'</b></td></tr>').join('');
+ $('#fill').onclick=fill;$('#omit').onclick=()=>{fill();const x={...values};delete x['mean radius'];$('textarea').value=JSON.stringify({features:x},null,2)};
+ $('#send').onclick=async()=>{try{const [code,result]=await send($('textarea').value);$('#http').textContent='HTTP '+code;$('#json').textContent=JSON.stringify(result,null,2)}catch{$('#json').textContent='Không thể gửi yêu cầu.'}};
+ tab(0);choose(501);if(location.hash==='#api')tab(2);window.onresize=plot
+}
+init().catch(()=>{$('#notice').textContent='Không tải được mô hình. Hãy mở /demo qua máy chủ hoặc dùng bản HTML ngoại tuyến.'})
+</script></body></html>
