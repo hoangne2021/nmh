@@ -1,0 +1,217 @@
+{
+  "model_name": "breast-cancer-svm-rbf",
+  "model_version": "1.0.0",
+  "seed": 42,
+  "class_mapping": {
+    "0": "malignant",
+    "1": "benign"
+  },
+  "feature_names": [
+    "mean radius",
+    "mean texture",
+    "mean perimeter",
+    "mean area",
+    "mean smoothness",
+    "mean compactness",
+    "mean concavity",
+    "mean concave points",
+    "mean symmetry",
+    "mean fractal dimension",
+    "radius error",
+    "texture error",
+    "perimeter error",
+    "area error",
+    "smoothness error",
+    "compactness error",
+    "concavity error",
+    "concave points error",
+    "symmetry error",
+    "fractal dimension error",
+    "worst radius",
+    "worst texture",
+    "worst perimeter",
+    "worst area",
+    "worst smoothness",
+    "worst compactness",
+    "worst concavity",
+    "worst concave points",
+    "worst symmetry",
+    "worst fractal dimension"
+  ],
+  "best_params": {
+    "svc__C": 10,
+    "svc__gamma": 0.01
+  },
+  "support": [
+    24,
+    31
+  ],
+  "metrics": {
+    "accuracy": 0.9736842105263158,
+    "sensitivity": 0.9761904761904762,
+    "specificity": 0.9722222222222222,
+    "precision": 0.9534883720930233,
+    "f1": 0.9647058823529412,
+    "roc_auc": 0.9966931216931216,
+    "average_precision": 0.9952314259036948,
+    "brier": 0.022645984770144977,
+    "confusion_matrix": [
+      [
+        41,
+        1
+      ],
+      [
+        2,
+        70
+      ]
+    ],
+    "train_macro": 0.9864809081527348,
+    "cv_macro": 0.9753353973168215,
+    "cv_std": 0.016156192490262157,
+    "test_macro": 0.9742063492063492
+  },
+  "dataset": "sklearn.datasets.load_breast_cancer",
+  "dataset_sha256": "75a1d74a59df9cb0a78ecc0a36085bf8a85239557f178d3b8d758e88b26416e1",
+  "train_counts": [
+    170,
+    285
+  ],
+  "test_counts": [
+    42,
+    72
+  ],
+  "bounds": {
+    "mean radius": [
+      6.981,
+      28.11
+    ],
+    "mean texture": [
+      9.71,
+      39.28
+    ],
+    "mean perimeter": [
+      43.79,
+      188.5
+    ],
+    "mean area": [
+      143.5,
+      2501.0
+    ],
+    "mean smoothness": [
+      0.05263,
+      0.1634
+    ],
+    "mean compactness": [
+      0.01938,
+      0.3454
+    ],
+    "mean concavity": [
+      0.0,
+      0.4268
+    ],
+    "mean concave points": [
+      0.0,
+      0.2012
+    ],
+    "mean symmetry": [
+      0.106,
+      0.304
+    ],
+    "mean fractal dimension": [
+      0.04996,
+      0.09744
+    ],
+    "radius error": [
+      0.1115,
+      2.873
+    ],
+    "texture error": [
+      0.3602,
+      4.885
+    ],
+    "perimeter error": [
+      0.757,
+      21.98
+    ],
+    "area error": [
+      6.802,
+      542.2
+    ],
+    "smoothness error": [
+      0.001713,
+      0.03113
+    ],
+    "compactness error": [
+      0.002252,
+      0.1354
+    ],
+    "concavity error": [
+      0.0,
+      0.396
+    ],
+    "concave points error": [
+      0.0,
+      0.05279
+    ],
+    "symmetry error": [
+      0.007882,
+      0.07895
+    ],
+    "fractal dimension error": [
+      0.0008948,
+      0.02984
+    ],
+    "worst radius": [
+      7.93,
+      36.04
+    ],
+    "worst texture": [
+      12.02,
+      49.54
+    ],
+    "worst perimeter": [
+      50.41,
+      251.2
+    ],
+    "worst area": [
+      185.2,
+      4254.0
+    ],
+    "worst smoothness": [
+      0.07117,
+      0.2226
+    ],
+    "worst compactness": [
+      0.02729,
+      1.058
+    ],
+    "worst concavity": [
+      0.0,
+      1.252
+    ],
+    "worst concave points": [
+      0.0,
+      0.291
+    ],
+    "worst symmetry": [
+      0.1565,
+      0.6638
+    ],
+    "worst fractal dimension": [
+      0.05504,
+      0.2075
+    ]
+  },
+  "sklearn_version": "1.8.0",
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "training_script_sha256": "527e9f37ff4caaa7cb556d285371ec52b9bd8eb162440417b7b933316008f982",
+  "model_sha256": "97f5162dc5578920499baa6b7580877dae32d01b72990607d84b283a6256912c",
+  "warning": "Chỉ dùng cho học tập. Không dùng để chẩn đoán hoặc điều trị. Không nhập dữ liệu bệnh nhân."
+}
