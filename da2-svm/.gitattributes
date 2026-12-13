@@ -1,0 +1,4 @@
+*.py text eol=lf
+*.json text eol=lf
+*.joblib binary
+*.command text eol=lf

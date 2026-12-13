@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: svm-wisconsin-24ckdl
+    runtime: python
+    branch: main
+    plan: free
+    rootDir: da2-svm
+    buildCommand: python -m pip install --no-cache-dir -r requirements.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
